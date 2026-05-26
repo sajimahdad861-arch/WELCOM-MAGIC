@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Magic Board - Perfect System</title>
+    <style>
+        /* إخفاء أي هوامش وضمان سواد كامل */
+        body, html { 
+            margin: 0; padding: 0; height: 100%; width: 100%;
+            overflow: hidden; background: #000;
+            user-select: none; -webkit-tap-highlight-color: transparent;
+        }
+
+        /* شاشة السبورة الخضراء التحتية */
+        .main-board {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: #1e3d33;
+            background-image: radial-gradient(#2c5d4b 1px, transparent 1px);
+            background-size: 20px 20px;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 1;
+        }
+
+        /* شاشة التعتيم (تبدو كأن الهاتف مطفأ) */
+        #lock-screen {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000;
+            z-index: 5000;
+            display: block;
+        }
+
+        #magic-text {
+            color: #ffffff; font-size: 90px; font-weight: bold;
+            text-align: center; width: 90%;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+            display: none;
+        }
+
+        /* حاوية التحكم السرية - تغطي كامل الشاشة فوق السواد */
+        .secret-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column;
